@@ -2,8 +2,10 @@
 
 Mediatek uses some tools to generate it's partitions and manage the MMC.
 
-It uses a [xls source file](../tree/master/mediatek/build/tools/ptgen/MT6589/partition_table_MT6589.xls) and a tool called [ptgen.pl](../tree/master/mediatek/build/tools/ptgen/MT6589/ptgen.pl) to generate headers for handling partitions
+It uses a [xls source file](../tree/master/mediatek/build/tools/ptgen/MT6589/partition_table_MT6589.xls) and a tool called [ptgen.pl](../tree/master/mediatek/build/tools/ptgen/MT6589/ptgen.pl) to generate headers for handling partitions.
 
+
+![](pics/mtk_xls.png)
 
 Ptgen generates headers for all the devices needing to access the storage:
 * The preloader.
@@ -13,39 +15,44 @@ Ptgen generates headers for all the devices needing to access the storage:
 * The scatter files used for uploading and flashing the device.
 
 ```
-my $CUSTOM_MEMORYDEVICE_H_NAME  = "mediatek/custom/$PROJECT/preloader/inc/custom_MemoryDevice.h";
-my $PARTITION_DEFINE_H_NAME     = "mediatek/custom/$PROJECT/common/partition_define.h"; # 
-my $PARTITION_DEFINE_C_NAME		= "mediatek/platform/$platform/kernel/drivers/dum-char/partition_define.c";
-my $EMMC_PART_SIZE_LOCATION		= "mediatek/config/$PROJECT/configs/EMMC_partition_size.mk" ; # store the partition size for ext4 buil
+CUSTOM_MEMORYDEVICE_H_NAME  = "mediatek/custom/$PROJECT/preloader/inc/custom_MemoryDevice.h";
+PARTITION_DEFINE_H_NAME     = "mediatek/custom/$PROJECT/common/partition_define.h"; # 
+PARTITION_DEFINE_C_NAME		= "mediatek/platform/$platform/kernel/drivers/dum-char/partition_define.c";
+EMMC_PART_SIZE_LOCATION		= "mediatek/config/$PROJECT/configs/EMMC_partition_size.mk" ; # store the partition size for ext4 buil
 
 my $PMT_H_NAME          = "mediatek/custom/$PROJECT/common/pmt.h";
 #for autogen uboot preload and kernel partition struct
-my $ProjectConfig		="mediatek/config/$PROJECT/ProjectConfig.mk";
-my $UbootH	="mediatek/custom/$PROJECT/uboot/inc/mt65xx_partition.h";
-my $UbootC	="mediatek/custom/$PROJECT/uboot/mt65xx_partition.c";
-my $PreloaderH	="mediatek/custom/$PROJECT/preloader/inc/cust_part.h";
-my $PreloaderC	="mediatek/custom/$PROJECT/preloader/cust_part.c";
-my $KernelH 	="mediatek/custom/$PROJECT/kernel/core/src/partition.h";
-my $Uboot_PartitionC = "mediatek/custom/$PROJECT/uboot/partition.c"; 
+ProjectConfig		="mediatek/config/$PROJECT/ProjectConfig.mk";
+UbootH	="mediatek/custom/$PROJECT/uboot/inc/mt65xx_partition.h";
+UbootC	="mediatek/custom/$PROJECT/uboot/mt65xx_partition.c";
+PreloaderH	="mediatek/custom/$PROJECT/preloader/inc/cust_part.h";
+PreloaderC	="mediatek/custom/$PROJECT/preloader/cust_part.c";
+KernelH 	="mediatek/custom/$PROJECT/kernel/core/src/partition.h";
+Uboot_PartitionC = "mediatek/custom/$PROJECT/uboot/partition.c"; 
 
-my $LK_CUSTOM = "mediatek/custom/$PROJECT/lk";
-my $LK_CUSTOM_INC = "mediatek/custom/$PROJECT/lk/inc";
-my $LK_MT_PartitionH = "mediatek/custom/$PROJECT/lk/inc/mt_partition.h";
-my $LK_PartitionC = "mediatek/custom/$PROJECT/lk/partition.c"; 
-my $LK_CUSTOM_OUT_LK = "mediatek/custom/out/$FULL_PROJECT/lk";
-my $LK_CUSTOM_OUT_LK_INC = "mediatek/custom/out/$FULL_PROJECT/lk/inc";
+LK_CUSTOM = "mediatek/custom/$PROJECT/lk";
+LK_CUSTOM_INC = "mediatek/custom/$PROJECT/lk/inc";
+LK_MT_PartitionH = "mediatek/custom/$PROJECT/lk/inc/mt_partition.h";
+LK_PartitionC = "mediatek/custom/$PROJECT/lk/partition.c"; 
+LK_CUSTOM_OUT_LK = "mediatek/custom/out/$FULL_PROJECT/lk";
+LK_CUSTOM_OUT_LK_INC = "mediatek/custom/out/$FULL_PROJECT/lk/inc";
 ```
 
 
-mediatek/platform/mt6589/kernel/drivers/dum-char/dumchar.c
 
 
-[mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h))
+[mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h)
 [mediatek/custom/ahong89_wet_jb2/lk/partition.c](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/partition.c)
 [mediatek/custom/ahong89_wet_jb2/common/partition_define.h](../tree/master/mediatek/custom/ahong89_wet_jb2/common/partition_define.h)
 
 
-![](pics/mtk_xls.png)
+The [dumchar.c](../tree/master/mediatek/platform/mt6589/kernel/drivers/dum-char/dumchar.c) driver is the kernel driver exposing
+partitions to userland. This is where a lot of magic happens.
+
+```
+
+```
+
 
 
 ```
@@ -92,10 +99,3 @@ StartAddr:Start Address of partition;
 Type:Type of partition(MTD=1,EMMC=2)
 MapTo:actual device you operate
 ```
-
-
-
-
-
-
-
