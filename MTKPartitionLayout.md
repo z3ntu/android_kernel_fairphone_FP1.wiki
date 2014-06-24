@@ -40,9 +40,9 @@ my $LK_CUSTOM_OUT_LK_INC = "mediatek/custom/out/$FULL_PROJECT/lk/inc";
 mediatek/platform/mt6589/kernel/drivers/dum-char/dumchar.c
 
 
-[](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h)
-[](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/partition.c)
-[](../tree/master/mediatek/custom/ahong89_wet_jb2/common/partition_define.h)
+[mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h))
+[mediatek/custom/ahong89_wet_jb2/lk/partition.c](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/partition.c)
+[mediatek/custom/ahong89_wet_jb2/common/partition_define.h](../tree/master/mediatek/custom/ahong89_wet_jb2/common/partition_define.h)
 
 
 ![](pics/mtk_xls.png)
