@@ -38,21 +38,57 @@ LK_CUSTOM_OUT_LK = "mediatek/custom/out/$FULL_PROJECT/lk";
 LK_CUSTOM_OUT_LK_INC = "mediatek/custom/out/$FULL_PROJECT/lk/inc";
 ```
 
-
-
-
 [mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/inc/mt_partition.h)
 [mediatek/custom/ahong89_wet_jb2/lk/partition.c](../tree/master/mediatek/custom/ahong89_wet_jb2/lk/partition.c)
 [mediatek/custom/ahong89_wet_jb2/common/partition_define.h](../tree/master/mediatek/custom/ahong89_wet_jb2/common/partition_define.h)
 
 
+Mapping of data to MBR EBR1 and EBR2
+[mediatek/platform/mt6589/kernel/drivers/dum-char/partition_define.c](../tree/master/mediatek/platform/mt6589/kernel/drivers/dum-char/partition_define.c)
+
+
+Partitions *and* start address.
+[mediatek/platform/mt6589/kernel/drivers/mmc-host/part_info_emmc.c](../tree/master/mediatek/platform/mt6589/kernel/drivers/mmc-host/part_info_emmc.c)
+
+
 The [dumchar.c](../tree/master/mediatek/platform/mt6589/kernel/drivers/dum-char/dumchar.c) driver is the kernel driver exposing
 partitions to userland. This is where a lot of magic happens.
 
+Random info from the driver:
 ```
+There are 3 address in eMMC Project: Linear Address, Logical Address, Physical Address
+Linear Address: Used in scatter file, uboot, preloader,flash tool etc.
+Linear Address: MBR linear address is fixed in eMMCComo.mk, that is same for all chips in the project
+Logical Address: Used in /proc/dumchar_info, mmcblk0 etc. MBR logical address is 0
+Physical Address: Used in eMMC driver, MBR Physical Address = MBR Linear Address - (BOOT1 size + BOOT2 Size + RPMB Size)
+define  User_Region_Header (BOOT1 size + BOOT2 Size + RPMB Size)
 
 ```
 
+/* Anotated content of a scatter file */
+```
+PRELOADER 0x0
+MBR 0x600000                    /* Master boot record */
+EBR1 0x680000			/* MTK extention like a Master boot record */
+__NODL_PMT 0x700000		/* Something related to the partition(a binary version of scatter files) */
+__NODL_PRO_INFO 0xb00000
+__NODL_NVRAM 0xe00000		/* Storage for factory date serial number etc */
+__NODL_PROTECT_F 0x1300000
+__NODL_PROTECT_S 0x1d00000
+__NODL_SECCFG 0x2700000
+UBOOT 0x2720000			/* Uboot boot loader
+BOOTIMG 0x2780000		/* Normal boot kernel/rootfs */
+RECOVERY 0x2d80000		/* Recovery kernel/rootfs */
+SEC_RO 0x3380000
+__NODL_MISC 0x3980000
+LOGO 0x3a00000			/* Animated boot logo */
+EBR2 0x3d00000			/* Second extended boot record */
+__NODL_EXPDB 0x3d80000
+ANDROID 0x4780000		/* The Android /system partition */
+CACHE 0x2d180000		/* The /cache partition */
+USRDATA 0x34f80000		/* The /data partition */
+__NODL_FAT 0x74f80000		/* The FAT partition */
+```
 
 
 ```
