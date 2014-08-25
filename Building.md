@@ -24,7 +24,6 @@
     export MTK_PROJECT=ahong89_wet_jb2
     export MTK_ROOT=../mediatek
     export MTK_ROOT_CUSTOM=../mediatek/custom/
-
     export TARGET_BUILD_VARIANT=user
     export TARGET_PRODUCT=ahong89_wet_jb2
     time make V=1
@@ -45,12 +44,18 @@ published binary image.  After downloading it create a directory called ramdisk
 and copy the boot.img into that directory and unpack the ramdisk unsing the
 unpack tool.
 
-    ../mtk-tools/repack-MT65xx.pl -boot zImage.img ../ramdisk/boot.img.orig-ramdisk boot.img
+    ../mtk-tools/repack-MT65xx.pl \
+        -boot zImage.img \
+        ../ramdisk/boot.img-ramdisk boot.img
 
 
 # Testing the kernel.
 
 Using fastboot ??
+
+    fastboot flash:raw boot boot.img
+    fastboot reboot
+
 
    dd  boot.img it to /dev/bootimg and copied the modules.
 
