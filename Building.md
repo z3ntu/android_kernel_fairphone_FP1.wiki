@@ -14,24 +14,22 @@
     #
     # Normal kernel configuration to architecture and compiler to use
     #
-    export ARCH=arm 
     export CROSS_COMPILE=arm-linux-androideabi-
 
     #
     # Mediatek things
     #
-    export MTK_PATH_SOURCE=../mediatek/kernel/
-    export MTK_PROJECT=ahong89_wet_jb2
-    export MTK_ROOT=../mediatek
-    export MTK_ROOT_CUSTOM=../mediatek/custom/
-    export TARGET_BUILD_VARIANT=user
-    export TARGET_PRODUCT=ahong89_wet_jb2
-    time make V=1
+    TARGET_BUILD_VARIANT=user \
+        TARGET_PRODUCT=ahong89_wet_jb2 \
+        MTK_ROOT_CUSTOM=../mediatek/custom/ \
+        make V=1
+
 
 
 # Converting the kernel to a flashable image
 
-    ./mediatek/build/tools/mkimage kernel/arch/arm/boot/zImage KERNEL > ./zImage.img
+    ./mediatek/build/tools/mkimage kernel/arch/arm/boot/zImage \
+        KERNEL > ./zImage.img
 
 
 # Replacing the ramdisk
@@ -51,13 +49,15 @@ unpack tool.
 
 # Testing the kernel.
 
-Using fastboot ??
+
+Using fastboot:
 
     fastboot flash:raw boot boot.img
     fastboot reboot
 
+Using dd:
 
-   dd  boot.img it to /dev/bootimg and copied the modules.
+    dd  if=boot.img of=/dev/bootimg
 
 # Recovering from failure
 
