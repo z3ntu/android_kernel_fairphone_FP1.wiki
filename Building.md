@@ -32,15 +32,21 @@
 
 # Converting the kernel to a flashable image
 
-   ./mediatek/build/tools/mkimage ./zImage KERNEL > ./zImage.img
+    ./mediatek/build/tools/mkimage kernel/arch/arm/boot/zImage KERNEL > ./zImage.img
+
 
 # Replacing the ramdisk
 
-First you need to get hold of the ramdisk this can be done by downloading the published binary image.
+You will need some tools to rework the generated image into something that can
+be flashed get the mtk-tools from https://github.com/bgcngm/mtk-tools
 
-You will need some tools to rework the generated image into something that can be flashed
-    get the mtk-tools from https://github.com/bgcngm/mtk-tools
-   ./repack-MT65xx_mine.pl -boot zImage.img origboot.img-ramdisk.cpio.gz boot.img
+First you need to get hold of the ramdisk this can be done by downloading the
+published binary image.  After downloading it create a directory called ramdisk
+and copy the boot.img into that directory and unpack the ramdisk unsing the
+unpack tool.
+
+    ../mtk-tools/repack-MT65xx.pl -boot zImage.img ../ramdisk/boot.img.orig-ramdisk boot.img
+
 
 # Testing the kernel.
 
