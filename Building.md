@@ -7,6 +7,21 @@
 * Recovering from failure
 
 
+# Setup
+
+We expect the following directory hierarchy
+
+    mtk-tools (from https://github.com/bgcngm/mtk-tools) 
+    alps-fairphone-gpl (from https://github.com/keesj/alps-fairphone-gpl )
+    |-- bionic
+    |-- kernel
+    |-- mediatek
+    ramdisk (downloaded an unpacked boot.img from fairphone.com) 
+    |-- boot.img-ramdisk
+
+
+
+
 # Building a kernel for the Fairphone.
 
     export PATH=~/opt/android-ndk-r9d/toolchains/arm-linux-androideabi-4.6/prebuilt/linux-x86_64/bin:$PATH
@@ -28,7 +43,8 @@
 
 # Converting the kernel to a flashable image
 
-    ./mediatek/build/tools/mkimage kernel/arch/arm/boot/zImage \
+    ./mediatek/build/tools/mkimage \
+        kernel/arch/arm/boot/zImage \
         KERNEL > ./zImage.img
 
 
@@ -49,15 +65,27 @@ unpack tool.
 
 # Testing the kernel.
 
+Replacing the modules:
 
-Using fastboot:
+	mkdir -p modules
+	find . -name "*.ko" -exec cp \{\} modules \;
+	adb push modules /mnt/sdcard/modules/
+	adb shell
+	su 
+	mount -o remount,rw /system
+	cp /mnt/sdcard/modules/* /system/lib/modules/
+
+Using fastboot to replace the kernel/ramdisk:
 
     fastboot flash:raw boot boot.img
     fastboot reboot
 
 Using dd:
 
-    dd  if=boot.img of=/dev/bootimg
+	adb push boot.img /mnt/sdcard/
+	adb shell
+	su
+	dd  if=/mnt/sdcard/boot.img of=/dev/bootimg
 
 # Recovering from failure
 
